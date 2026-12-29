@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.zip
+poc/claude-output/
+poc/redub-th.mp3
+poc/redub-th.vtt
+poc/sabai-th.mp3
+poc/sabai-th.vtt
+poc/clip.webm
+poc/shots/
+.DS_Store
+
+/poc/extension/runtime/
+/poc/extension/.runtime-*/
+/poc/dist/

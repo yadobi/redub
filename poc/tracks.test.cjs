@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const os=require('node:os')
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'redub-tracks-'))
+;(async()=>{
+try {
+process.env.REDUB_LIBRARY=tmp
+const {pickTrack,probe}=require('./tracks.cjs')
+const T=[{ext:'json3'}]
+const real=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/info-doywozsd0dk.json'),'utf8'))
+assert.deepEqual(pickTrack(real),{lang:'en',track:'.en'})
+assert.deepEqual(pickTrack({language:'ja',subtitles:{},automatic_captions:{'ja-orig':T}}),{lang:'ja',track:'a.ja'})
+assert.deepEqual(pickTrack({language:'ja',subtitles:{th:T,en:T}}),{lang:'th',track:'.th'})
+assert.deepEqual(pickTrack({language:'ko',subtitles:{en:T,ko:T}}),{lang:'ko',track:'.ko'})
+assert.equal(pickTrack({language:'fr',subtitles:{fr:T},automatic_captions:{'fr-orig':T,en:T}}),null)
+assert.equal(pickTrack({language:null,subtitles:{},automatic_captions:{}}),null)
+assert.equal(pickTrack({language:'ja',subtitles:{live_chat:T}}),null)
+assert.deepEqual(pickTrack({language:'ja',subtitles:{zh:T,ko:T}}),{lang:'zh',track:'.zh'})
+assert.deepEqual(pickTrack({language:'ja',subtitles:{},automatic_captions:{ja:T}}),{lang:'ja',track:'a.ja'})
+assert.equal(pickTrack({language:'ja',subtitles:{},automatic_captions:{en:T}}),null)
+console.log('PASS pickTrack')
+process.env.REDUB_TRACKS_FAKE=path.join(__dirname,'fixtures/info-doywozsd0dk.json')
+const info=await probe('DOYWOzsd0dk')
+assert.equal(info.language,'ja')
+const meta=JSON.parse(fs.readFileSync(path.join(tmp,'DOYWOzsd0dk/meta.json'),'utf8'))
+assert.equal(meta.title,'Fixture video')
+console.log('PASS probe writes meta')
+process.env.REDUB_TRACKS_FAKE=path.join(__dirname,'fixtures/info-error.json')
+await assert.rejects(probe('DOYWOzsd0dk'),/probe/)
+console.log('PASS probe rejects error')
+} finally { fs.rmSync(tmp,{recursive:true,force:true}) }
+})().catch(e=>{console.error(e);process.exit(1)})

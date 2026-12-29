@@ -1,0 +1,8 @@
+#!/bin/bash
+# Test stand-in for systemctl: logs its argv, then answers from $REDUB_FAKE_DIR.
+name=systemctl
+[ -n "$REDUB_FAKE_LOG" ] && echo "$name $*" >> "$REDUB_FAKE_LOG"
+base="$REDUB_FAKE_DIR/$name${1:+.$1}"
+[ -f "$base.out" ] && cat "$base.out"
+[ -f "$base.code" ] && exit "$(cat "$base.code")"
+exit 0

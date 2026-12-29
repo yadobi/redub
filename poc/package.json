@@ -1,0 +1,20 @@
+{
+  "name": "redub-local",
+  "private": true,
+  "version": "0.21.1",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "node service.cjs",
+    "test": "node cc.test.cjs && node cli.test.cjs && node features.test.cjs && node voices.test.cjs && node library.test.cjs && node service.test.cjs && node tracks.test.cjs && node health.test.cjs && node http.test.cjs && node units.test.cjs && node env.test.cjs && node manifest.test.cjs && node messages.test.cjs && node i18n.test.cjs && node panel-view.test.cjs && node runtime.test.cjs && node package.test.cjs && node reading.test.cjs && node local-core.test.cjs && node local-key.test.cjs && node local-openrouter.test.cjs && node local-paid.test.cjs && node local-prices.test.cjs && node local-store.test.cjs && node local-engine.test.cjs && node offscreen.test.cjs && node local-voice.test.cjs",
+    "shots": "node uilab.cjs",
+    "runtime": "node runtime.cjs",
+    "package": "node package-ext.cjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "1.31.1",
+    "pyodide": "314.0.8"
+  }
+}

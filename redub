@@ -1,0 +1,15 @@
+#!/bin/bash
+# Entry point: finds Node, then hands over to poc/cli.cjs.
+set -eu
+node=$(command -v node || true)
+if [ -z "$node" ]; then
+  for candidate in "${HOME:-}/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node; do
+    if [ -x "$candidate" ]; then node=$candidate; break; fi
+  done
+fi
+if [ -z "$node" ]; then
+  echo "ไม่พบ Node.js — ติดตั้งจาก https://nodejs.org แล้วรันใหม่" >&2
+  echo "Node.js not found — install it from https://nodejs.org, then run this again" >&2
+  exit 1
+fi
+exec "$node" "$(cd "$(dirname "$0")" && pwd)/poc/cli.cjs" "$@"

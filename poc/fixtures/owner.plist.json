@@ -1,0 +1,14 @@
+{
+  "Label": "dev.redub.service",
+  "ProgramArguments": ["/Users/u/.local/bin/node", "service.cjs"],
+  "WorkingDirectory": "/Users/u/redub/poc",
+  "EnvironmentVariables": {
+    "PATH": "/Users/u/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "CHROME": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "RunAtLoad": true,
+  "KeepAlive": {"SuccessfulExit": false},
+  "ThrottleInterval": 5,
+  "StandardOutPath": "/Users/u/Library/Logs/redub/service.log",
+  "StandardErrorPath": "/Users/u/Library/Logs/redub/service.log"
+}

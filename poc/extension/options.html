@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="opt.title"></title>
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="narrow">
+  <header class="top">
+    <div>
+      <h1 data-i18n="opt.title"></h1>
+
+    </div>
+    <a class="gear" href="library.html" data-i18n-aria-label="lib.title">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+    </a>
+  </header>
+
+  <section class="panel setting" data-setting="voice">
+    <div><h2><label for="local-voice" data-i18n="pages.voiceChoice"></label></h2></div>
+    <div class="page-actions">
+      <button id="voice-sample" type="button" data-i18n="pages.sampleVoice" disabled></button>
+      <button id="cancel-sample" type="button" data-i18n="pages.cancel" hidden></button>
+    </div>
+    <div class="voice-pick">
+      <select id="local-voice" disabled></select>
+    </div>
+    <progress id="voice-progress" max="100" value="0" data-i18n-aria-label="pages.voiceDownloading" hidden></progress>
+    <p id="sample-note" class="muted" role="status" hidden></p>
+    <div id="no-voice" class="muted" hidden>
+      <p data-i18n="pv.novoice"></p>
+      <p data-i18n="pv.novoiceHelp"></p>
+      <details><summary data-i18n="pv.details"></summary><p data-i18n="pv.novoiceDetail"></p></details>
+    </div>
+  </section>
+  <section class="panel" data-setting="better-voices">
+    <h2 data-i18n="better.title"></h2>
+    <p class="muted" data-i18n="better.intro"></p>
+    <div id="better-saved" hidden>
+      <div role="status" aria-live="polite">
+        <p id="better-connected"></p>
+        <p id="better-limit" class="muted"></p>
+      </div>
+      <button id="better-allow" type="button" data-i18n="better.allow" hidden></button>
+      <button id="better-remove" type="button" data-i18n="better.remove"></button>
+    </div>
+    <p><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener" data-i18n="better.create"></a></p>
+    <p id="better-advice" class="muted" data-i18n="better.advice"></p>
+    <form id="better-form" novalidate>
+      <label for="better-key" class="label" data-i18n="better.field"></label>
+      <div class="key-row">
+        <input id="better-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="better-advice better-storage">
+        <button id="better-save" type="submit" data-i18n="opt.save"></button>
+      </div>
+      <p id="better-storage" class="hint" data-i18n="better.storage"></p>
+      <p id="better-note" class="result" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="panel setting" data-setting="subtitles">
+    <label class="label" for="subsize" data-i18n="pages.subtitleSize"></label>
+    <select id="subsize"><option value=".8" data-i18n="subsize.small"></option><option value="1" data-i18n="subsize.medium"></option><option value="1.3" data-i18n="subsize.large"></option></select>
+  </section>
+  <section class="panel setting" id="lang-panel" data-setting="language">
+    <div>
+      <label for="uiLang" class="label" data-i18n="pages.language"></label>
+      <small class="hint" data-i18n="opt.langHint"></small>
+    </div>
+    <select id="uiLang"><option value="auto" data-i18n="opt.langAuto"></option><option value="th" data-i18n="opt.langTh"></option><option value="en">English</option></select>
+  </section>
+
+  <section class="panel setting" data-setting="storage">
+    <div>
+      <h2 data-i18n="pages.storage"></h2>
+      <p id="storage-voice" class="muted"></p>
+      <p id="storage-clips" class="muted"></p>
+    </div>
+    <div class="page-actions">
+      <a class="page-button" href="library.html" data-i18n="pages.manageClips"></a>
+      <button id="delete-model" type="button" data-i18n="pages.deleteVoice" disabled></button>
+    </div>
+    <p id="storage-note" class="muted" role="status" hidden></p>
+  </section>
+  <details id="advanced" class="panel disclosure" data-setting="advanced">
+    <summary data-i18n="pages.advanced"></summary>
+    <p class="muted" data-i18n="pages.serviceHint"></p>
+  <section class="panel">
+    <h2 id="where-title"></h2>
+    <form id="connect-form" novalidate>
+      <div class="choices" role="radiogroup" data-i18n-aria-label="opt.whereLabel">
+        <label class="choice"><input type="radio" name="where" id="where-local" value="local">
+          <span><strong data-i18n="opt.local"></strong><small id="local-url"></small></span></label>
+        <label class="choice"><input type="radio" name="where" id="where-remote" value="remote">
+          <span><strong data-i18n="opt.remote"></strong><small data-i18n="opt.remoteHint"></small></span></label>
+      </div>
+      <div id="remote-row" class="field" hidden>
+        <label for="url" class="label" data-i18n="opt.address"></label>
+        <input id="url" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://redub.example.com">
+      </div>
+      <div class="connect-row">
+        <p id="current" class="current"></p>
+        <button id="forget" type="button" data-i18n="pages.forget" hidden></button>
+        <button id="connect" type="submit" data-i18n="opt.connect"></button>
+      </div>
+      <div id="forget-confirm" class="confirm" hidden tabindex="-1">
+        <p data-i18n="pages.forgetPrompt"></p>
+        <button id="forget-yes" type="button" data-i18n="pages.forget"></button>
+        <button id="forget-no" type="button" data-i18n="pages.cancel"></button>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p id="versions" class="versions" hidden></p>
+    </form>
+  </section>
+
+  <section class="panel" id="model-panel" hidden>
+    <form id="or-form" novalidate>
+      <div class="field">
+        <label for="or-model" class="label" data-i18n="opt.orTitle"></label>
+        <input id="or-model" type="text" spellcheck="false" autocomplete="off" placeholder="google/gemini-3.8-flash">
+        <small class="hint" data-i18n="opt.orHint"></small>
+      </div>
+      <div class="connect-row">
+        <button id="or-save" type="submit" data-i18n="opt.save"></button>
+      </div>
+      <p id="or-note" class="result" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel" id="service-picks" hidden>
+    <div class="field"><label class="label" for="service-provider" data-i18n="pages.translator"></label><select id="service-provider"></select></div>
+    <div class="field" id="gemini-model" hidden><label class="label" for="service-model" data-i18n="pages.translationModel"></label><select id="service-model"></select></div>
+    <p id="key-state" class="muted"></p>
+    <div class="field"><label class="label" for="service-voice" data-i18n="pv.dubVolume"></label><select id="service-voice"></select></div>
+    <div class="field"><label class="label" for="service-direct" data-i18n="menu.direct"></label><select id="service-direct"><option value="listen" data-i18n="menu.directListen"></option><option value="fast" data-i18n="menu.directFast"></option></select></div>
+  </section>
+  <section class="panel" id="health-panel" hidden>
+    <div class="head">
+      <h2><span data-i18n="opt.health"></span></h2>
+      <button id="recheck" type="button" data-i18n="opt.recheck"></button>
+    </div>
+    <p id="health-note" class="empty" role="status"></p>
+    <ul id="checks" class="checks"></ul>
+  </section>
+  </details>
+  <details id="about" class="panel disclosure" data-setting="about">
+    <summary data-i18n="pages.about"></summary>
+    <p id="about-version"></p>
+    <p><a href="https://github.com/yadobi/redub" target="_blank" rel="noopener" data-i18n="pages.source"></a></p>
+    <p><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0-or-later</a></p>
+    <p><span data-i18n="pages.voiceCredit"></span> (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>)</p>
+    <a href="welcome.html" target="_blank" rel="noopener" data-i18n="pages.openWelcome"></a>
+  </details>
+</main>
+<script src="defaults.js"></script>
+<script src="i18n.js"></script>
+<script src="route.js"></script>
+<script src="local/key.js"></script>
+<script src="local/openrouter.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

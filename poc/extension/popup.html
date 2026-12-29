@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redub</title>
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="pop">
+  <header class="hd">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>
+    <h1>Redub</h1>
+    <button id="open-settings" class="ib" type="button" data-i18n-aria-label="pv.settings" data-i18n-title="pv.settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <section id="current-section">
+    <div id="watch-view" hidden>
+      <div class="item">
+        <img id="clip-thumb" class="thumb" alt="">
+        <div class="item-body">
+          <strong id="clip-title" class="item-title"></strong>
+          <span class="mu" data-i18n="popup.currentClip"></span>
+        </div>
+      </div>
+    </div>
+    <p id="other-view" class="mu no-clip" data-i18n="popup.noClip" hidden></p>
+    <button id="primary-action" class="btn primary" type="button"></button>
+    <p id="popup-error" class="err" role="alert" hidden></p>
+  </section>
+
+  <section id="running-section" hidden>
+    <h2 class="sec" data-i18n="lib.working"></h2>
+    <button id="running-item" class="item" type="button">
+      <img id="running-thumb" class="thumb" alt="">
+      <div class="item-body">
+        <strong id="running-title" class="item-title"></strong>
+        <span id="running-state" class="mu"></span>
+        <div class="pl" aria-hidden="true"><i id="running-bar"></i></div>
+      </div>
+    </button>
+    <p id="waiting-count" class="mu waiting" hidden></p>
+  </section>
+
+  <section id="recent-section" hidden>
+    <h2 class="sec" data-i18n="popup.recent"></h2>
+    <div id="recent-list" class="recent-list"></div>
+  </section>
+
+  <button id="open-library" class="btn secondary" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16.5 5.5l3.5 1-3.5 13-3.4-1"/></svg>
+    <span data-i18n="popup.allLibrary"></span>
+  </button>
+</main>
+<script src="defaults.js"></script>
+<script src="i18n.js"></script>
+<script src="route.js"></script>
+<script src="panel-view.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "piper": {
+    "files": ["th_TH-tsync2-medium.onnx", "th_TH-tsync2-medium.onnx.json"],
+    "base": "https://huggingface.co/rhasspy/piper-voices/resolve/main/th/th_TH/tsync2/medium/",
+    "mb": 61,
+    "packagesMb": 0,
+    "label": {"th": "Piper (เสียงสำรอง)", "en": "Piper (backup voice)"},
+    "for": {"th": "เสียงสำรอง", "en": "Backup voice"}
+  },
+  "nllb": {
+    "files": ["nllb/config.json", "nllb/shared_vocabulary.txt", "nllb/sentencepiece.bpe.model", "nllb/model.bin"],
+    "base": "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/resolve/main/",
+    "mb": 601,
+    "packagesMb": 0,
+    "label": {"th": "NLLB (แปล local)", "en": "NLLB (local translation)"},
+    "for": {"th": "ผู้แปล local", "en": "Local translator"}
+  },
+  "demucs": {
+    "files": ["torch/hub/checkpoints/955717e8-*.th"],
+    "base": null,
+    "mb": 80,
+    "packagesMb": 1000,
+    "label": {"th": "Demucs (เสียงต้นฉบับแบบเฉพาะดนตรี)", "en": "Demucs (music-only original audio)"},
+    "for": {"th": "เสียงต้นฉบับแบบ \"เฉพาะดนตรี\"", "en": "\"Music only\" original audio"}
+  },
+  "whisper": {
+    "files": ["small/config.json", "small/tokenizer.json", "small/vocabulary.txt", "small/model.bin"],
+    "base": "https://huggingface.co/Systran/faster-whisper-small/resolve/main/",
+    "mb": 464,
+    "packagesMb": 0,
+    "label": {"th": "Whisper (ถอดเสียง)", "en": "Whisper (speech to text)"},
+    "for": {"th": "ถอดเสียงจากไฟล์เสียงในเครื่อง", "en": "Transcribing local audio files"}
+  }
+}

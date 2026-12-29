@@ -1,0 +1,13 @@
+[Unit]
+Description=Redub local service
+
+[Service]
+WorkingDirectory={{root}}/poc
+ExecStart="{{node}}" service.cjs
+Environment="PATH={{path}}"
+Environment="CHROME={{chrome}}"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

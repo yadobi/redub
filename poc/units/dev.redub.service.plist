@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.redub.service</string>
+  <key>ProgramArguments</key><array><string>{{node}}</string><string>service.cjs</string></array>
+  <key>WorkingDirectory</key><string>{{root}}/poc</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>{{path}}</string>
+    <key>CHROME</key><string>{{chrome}}</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>5</integer>
+  <key>StandardOutPath</key><string>{{home}}/Library/Logs/redub/service.log</string>
+  <key>StandardErrorPath</key><string>{{home}}/Library/Logs/redub/service.log</string>
+</dict>
+</plist>

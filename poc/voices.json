@@ -1,0 +1,153 @@
+{
+ "format": 1,
+ "clipChars": 11250,
+ "voices": [
+  {
+   "id": "edge-premwadee",
+   "provider": "edge",
+   "voice": "th-TH-PremwadeeNeural",
+   "label": {
+    "th": "Edge • เปรมวดี (หญิง)",
+    "en": "Edge • Premwadee (female)"
+   },
+   "gender": "f",
+   "free": true,
+   "usdPerClip": 0
+  },
+  {
+   "id": "edge-niwat",
+   "provider": "edge",
+   "voice": "th-TH-NiwatNeural",
+   "label": {
+    "th": "Edge • นิวัฒน์ (ชาย)",
+    "en": "Edge • Niwat (male)"
+   },
+   "gender": "m",
+   "free": true,
+   "usdPerClip": 0
+  },
+  {
+   "id": "piper",
+   "provider": "piper",
+   "label": {
+    "th": "ในเครื่อง (Piper)",
+    "en": "Local (Piper)"
+   },
+   "gender": "m",
+   "free": true,
+   "usdPerClip": 0
+  },
+  {
+   "id": "gemini-lite-zephyr",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-lite-tts",
+   "voice": "Zephyr",
+   "label": {
+    "th": "Gemini Flash-Lite • Zephyr (หญิง)",
+    "en": "Gemini Flash-Lite • Zephyr (female)"
+   },
+   "gender": "f",
+   "free": false,
+   "usdPerClip": 0.14,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-lite-kore",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-lite-tts",
+   "voice": "Kore",
+   "label": {
+    "th": "Gemini Flash-Lite • Kore (หญิง)",
+    "en": "Gemini Flash-Lite • Kore (female)"
+   },
+   "gender": "f",
+   "free": false,
+   "usdPerClip": 0.14,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-lite-charon",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-lite-tts",
+   "voice": "Charon",
+   "label": {
+    "th": "Gemini Flash-Lite • Charon (ชาย)",
+    "en": "Gemini Flash-Lite • Charon (male)"
+   },
+   "gender": "m",
+   "free": false,
+   "usdPerClip": 0.14,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-lite-fenrir",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-lite-tts",
+   "voice": "Fenrir",
+   "label": {
+    "th": "Gemini Flash-Lite • Fenrir (ชาย)",
+    "en": "Gemini Flash-Lite • Fenrir (male)"
+   },
+   "gender": "m",
+   "free": false,
+   "usdPerClip": 0.14,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-flash-kore",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-tts",
+   "voice": "Kore",
+   "label": {
+    "th": "Gemini Flash • Kore (หญิง)",
+    "en": "Gemini Flash • Kore (female)"
+   },
+   "gender": "f",
+   "free": false,
+   "usdPerClip": 0.21,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-flash-zephyr",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-tts",
+   "voice": "Zephyr",
+   "label": {
+    "th": "Gemini Flash • Zephyr (หญิง)",
+    "en": "Gemini Flash • Zephyr (female)"
+   },
+   "gender": "f",
+   "free": false,
+   "usdPerClip": 0.21,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-flash-fenrir",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-tts",
+   "voice": "Fenrir",
+   "label": {
+    "th": "Gemini Flash • Fenrir (ชาย)",
+    "en": "Gemini Flash • Fenrir (male)"
+   },
+   "gender": "m",
+   "free": false,
+   "usdPerClip": 0.21,
+   "key": "OPENROUTER_API_KEY"
+  },
+  {
+   "id": "gemini-flash-orus",
+   "provider": "openrouter",
+   "model": "google/gemini-3.8-flash-tts",
+   "voice": "Orus",
+   "label": {
+    "th": "Gemini Flash • Orus (ชาย)",
+    "en": "Gemini Flash • Orus (male)"
+   },
+   "gender": "m",
+   "free": false,
+   "usdPerClip": 0.21,
+   "key": "OPENROUTER_API_KEY"
+  }
+ ]
+}

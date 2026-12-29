@@ -1,0 +1,14 @@
+#!/bin/bash
+# Test stand-in for launchctl: logs its argv, then answers from $REDUB_FAKE_DIR.
+# <firstarg>.codes: one exit code per line, each used once in order (e.g. "5\n5\n" fails twice, then .code applies).
+name=launchctl
+[ -n "$REDUB_FAKE_LOG" ] && echo "$name $*" >> "$REDUB_FAKE_LOG"
+base="$REDUB_FAKE_DIR/$name${1:+.$1}"
+[ -f "$base.out" ] && cat "$base.out"
+if [ -s "$base.codes" ]; then
+  code=$(head -n 1 "$base.codes")
+  tail -n +2 "$base.codes" > "$base.codes.next" && mv "$base.codes.next" "$base.codes"
+  exit "$code"
+fi
+[ -f "$base.code" ] && exit "$(cat "$base.code")"
+exit 0

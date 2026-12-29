@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
+  "version": "0.21.1",
+  "minimum_chrome_version": "138",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "permissions": [
+    "contextMenus",
+    "scripting",
+    "storage",
+    "offscreen",
+    "unlimitedStorage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    },
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "player-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://www.youtube.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "options_page": "options.html",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoVc8ChdTUAhtz05tx878vbfbfBDAglLnq8nzjLDbYGB3xKO6szCWjm9fnXuPz70Jw9ZXwto2EwP0onhfDmXPlaDuHqddOuBEvIg0+EdJ42CvwDrwhtM0266Z6z05M2/UM/ioqL9mDUcSfGXoH+ElH7aKNSAa9PkTDpIXpc958py5H2bb6XW+cceReaaaPfro4aQHkN8/0Vs7upd8HkEU1TRm2DTHDDg7cJD1xPv3kSbEl2OQZJRcXjf++29vaxBpw/uStDEvUPPYd9yZkHvm6yQx6XnBdfN6g6N82kiXuSiPeMDtnxzme2PD0DIhpqcwzbtawy/P+yFV3fjXlIULNQIDAQAB",
+  "commands": {
+    "toggle-dubbing": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "__MSG_cmdToggle__"
+    }
+  }
+}

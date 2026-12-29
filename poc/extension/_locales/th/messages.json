@@ -1,0 +1,6 @@
+{
+  "appName": {"message": "Redub"},
+  "appDesc": {"message": "ซับและเสียงพากย์ไทยด้วย AI สำหรับ YouTube"},
+  "actionTitle": {"message": "เมนู Redub"},
+  "cmdToggle": {"message": "เล่นหรือหยุดเสียงไทยที่เตรียมไว้"}
+}

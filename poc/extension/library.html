@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="lib.title"></title>
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1 data-i18n="lib.title"></h1>
+    </div>
+    <a id="settings" class="gear" href="options.html" data-i18n-title="opt.title" data-i18n-aria-label="opt.title"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--panel)"/><circle cx="15" cy="17" r="2.5" fill="var(--panel)"/></svg></a>
+  </header>
+
+  <div id="update" class="banner update" role="status" hidden>
+    <strong id="update-text"></strong>
+    <button id="reload" type="button" hidden data-i18n="update.reload"></button>
+  </div>
+
+  <div id="offline" class="banner" role="alert" hidden>
+    <strong id="offline-title" data-i18n="stage.offline"></strong>
+    <span><span id="offline-detail"></span> <a id="offline-settings" href="options.html" data-i18n="lib.connSettings"></a></span>
+  </div>
+
+  <section id="work" class="panel">
+    <h2 data-i18n="lib.jobs"></h2>
+    <ul id="jobs" class="jobs"></ul>
+    <p id="jobs-empty" class="empty" hidden data-i18n="lib.noJobs"></p>
+  </section>
+
+  <section id="clips">
+    <h2 class="shelf" data-i18n="pages.allClips"></h2>
+    <div id="clips-error" class="banner" hidden>
+      <p class="muted" role="status" data-i18n="pages.readClipsFailed"></p>
+      <button id="retry-local" type="button" data-i18n="pages.retryClips"></button>
+    </div>
+    <div id="videos" class="grid"></div>
+    <div id="videos-empty" class="panel empty-library" hidden>
+      <h3 data-i18n="pages.empty"></h3>
+      <p class="muted" data-i18n="pages.emptyHint"></p>
+      <button id="try-sample" type="button" class="primary" data-i18n="welcome.sample"></button>
+    </div>
+  </section>
+  <section id="link-entry" class="add panel">
+    <h2 data-i18n="pages.haveLink"></h2>
+    <label for="links" class="label" data-i18n="pages.pasteOne"></label>
+    <div class="link-controls">
+      <textarea id="links" rows="1" spellcheck="false" placeholder="https://youtu.be/…"></textarea>
+      <button id="add" type="button" data-i18n="pages.openClip"></button>
+    </div>
+    <p id="using" class="using" hidden></p>
+    <p id="note" class="note" role="status"></p>
+  </section>
+
+  <dialog id="manage" class="manage" aria-labelledby="manage-title">
+    <div class="manage-top">
+      <h2 id="manage-title"></h2>
+      <button id="manage-close" type="button" data-i18n="manage.close"></button>
+    </div>
+    <div id="manage-rows"></div>
+    <p id="manage-problem" class="manage-problem" role="alert"></p>
+    <p id="manage-said" class="sr-only" role="status"></p>
+  </dialog>
+
+  <div id="deleted" class="deleted">
+    <div id="delete-feedback" class="undo-row" hidden>
+      <span id="delete-message" role="status"></span>
+      <button id="dismiss-delete-message" type="button" data-i18n="pages.dismiss"></button>
+    </div>
+  </div>
+</main>
+<script src="defaults.js"></script>
+<script src="i18n.js"></script>
+<script src="route.js"></script>
+<script src="library.js"></script>
+</body>
+</html>
